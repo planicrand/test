@@ -1,0 +1,10 @@
+observation_date,maturity_years,coupon_rate,yield_percent,outstanding_trillion_yen,issuance_type
+2024-06-28,0.5,0.00,-0.140,33.2,T-Bill
+2024-06-28,2.0,0.10,-0.020,55.8,Fixed-Rate
+2024-06-28,5.0,0.10,0.210,96.7,Fixed-Rate
+2024-06-28,10.0,0.10,0.885,108.4,Fixed-Rate
+2024-06-28,20.0,0.40,1.550,75.1,Fixed-Rate
+2024-06-28,40.0,0.40,2.130,17.3,Fixed-Rate
+2024-05-31,10.0,0.10,0.830,107.9,Fixed-Rate
+2024-05-31,20.0,0.40,1.480,74.9,Fixed-Rate
+2024-05-31,40.0,0.40,2.060,17.1,Fixed-Rate
