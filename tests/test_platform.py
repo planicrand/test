@@ -1,4 +1,6 @@
 from datetime import date
+from threading import Thread
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 
 import jgb_platform as platform
@@ -41,3 +43,31 @@ def test_analytics_and_report():
     report = platform.build_summary_report(records)
     assert "最新観測日" in report
     assert "利回り曲線" in report
+
+
+def test_run_dashboard_from_url(tmp_path: Path):
+    sample = tmp_path / "remote.csv"
+    sample.write_text(
+        """
+observation_date,maturity_years,coupon_rate,yield_percent,outstanding_trillion_yen,issuance_type
+2024-06-28,5.0,0.10,0.520,200.0,Fixed-Rate
+2024-06-28,2.0,0.05,0.350,80.0,Floating-Rate
+""".strip(),
+        encoding="utf-8",
+    )
+
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=tmp_path, **kwargs)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        url = f"http://{server.server_address[0]}:{server.server_address[1]}/remote.csv"
+        report = platform.run_dashboard(url)
+        assert "最新観測日" in report
+        assert "利回り曲線" in report
+    finally:
+        server.shutdown()
+        thread.join()
