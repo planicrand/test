@@ -26,6 +26,12 @@ python -m jgb_platform.main
 python -m jgb_platform.main /path/to/your/jgb_data.csv
 ```
 
+ウェブ上の CSV をそのまま渡すこともできます。ファイルは自動的にダウンロードされ、ローカルに保存されたうえで同じレポートを生成します。
+
+```bash
+python -m jgb_platform.main https://example.com/jgb_data.csv
+```
+
 ### ライブラリとして利用する
 
 ```python
